@@ -14,6 +14,11 @@ export default function Home() {
         textAlign: "center",
       }}
     >
+      <img
+        src="/cover.jpg"
+        alt="สุกี้ผีน้อย บุฟเฟต์สุกี้ 289 บาท"
+        style={{ width: "100%", maxWidth: 720, borderRadius: 16 }}
+      />
       <h1 style={{ fontSize: 48, margin: 0 }}>🍲 สุกี้ผีน้อย</h1>
       <p style={{ fontSize: 20, margin: 0 }}>
         บุฟเฟต์สุกี้ ผู้ใหญ่ 289 บาท · เด็ก 145 บาท
