@@ -27,6 +27,8 @@ export default function OrderPage({ params }) {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
+  const [showMenuImg, setShowMenuImg] = useState(false);
+
   const [showBill, setShowBill] = useState(false);
   const [billing, setBilling] = useState(false);
   const [paidTotal, setPaidTotal] = useState(0);
@@ -215,6 +217,14 @@ export default function OrderPage({ params }) {
         </button>
       </header>
 
+      <img src="/cover.jpg" alt="สุกี้ผีน้อย" style={styles.banner} />
+
+      <div style={{ padding: "10px 12px 0" }}>
+        <button type="button" onClick={() => setShowMenuImg(true)} style={styles.menuImgBtn}>
+          📖 ดูเมนูภาพทั้งหมด
+        </button>
+      </div>
+
       <nav style={styles.tabs}>
         {categories.map((c) => (
           <button
@@ -317,6 +327,18 @@ export default function OrderPage({ params }) {
         </div>
       )}
 
+      {/* ภาพเมนูทั้งหมด */}
+      {showMenuImg && (
+        <div style={styles.menuOverlay} onClick={() => setShowMenuImg(false)}>
+          <div style={styles.menuBox} onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => setShowMenuImg(false)} style={styles.menuCloseBtn}>
+              ✕ ปิด
+            </button>
+            <img src="/menu.jpg" alt="เมนูสุกี้ผีน้อย" style={{ width: "100%", display: "block" }} />
+          </div>
+        </div>
+      )}
+
       {/* หน้าต่างยืนยันเรียกเก็บเงิน */}
       {showBill && session && (
         <div style={styles.overlay}>
@@ -400,6 +422,39 @@ const styles = {
     color: "#d9381e",
     border: "none",
     borderRadius: 10,
+    cursor: "pointer",
+  },
+  banner: { width: "100%", height: 140, objectFit: "cover", objectPosition: "left center", display: "block" },
+  menuImgBtn: {
+    width: "100%",
+    fontSize: 18,
+    fontWeight: 700,
+    padding: 12,
+    background: "#fff",
+    color: "#d9381e",
+    border: "2px solid #d9381e",
+    borderRadius: 12,
+    cursor: "pointer",
+  },
+  menuOverlay: {
+    position: "fixed",
+    inset: 0,
+    background: "rgba(0,0,0,0.75)",
+    overflowY: "auto",
+    zIndex: 200,
+    display: "flex",
+    justifyContent: "center",
+    padding: 12,
+  },
+  menuBox: { width: "100%", maxWidth: 480, background: "#fff", borderRadius: 12, overflow: "hidden", height: "fit-content" },
+  menuCloseBtn: {
+    width: "100%",
+    fontSize: 20,
+    fontWeight: 700,
+    padding: 14,
+    background: "#d9381e",
+    color: "#fff",
+    border: "none",
     cursor: "pointer",
   },
   tabs: { display: "flex", gap: 8, overflowX: "auto", padding: "12px 12px 4px" },
